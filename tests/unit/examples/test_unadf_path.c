@@ -4,6 +4,7 @@
 #include <stdlib.h>
 
 //#include "adflib.h"
+#include "unadf_arg.h"
 #include "unadf_path.h"
 
 #define MAX_TEST_STR_SIZE 64
@@ -111,6 +112,83 @@ START_TEST( test_change_win32_reserved_names )
 }
 END_TEST
 
+START_TEST( test_output_name )
+{
+    typedef struct test_data_s {
+        const char
+            *const path,
+            *const name,
+            *const output;
+        bool       win32_mangle;
+    } test_data_t;
+
+    test_data_t test_data[] = {
+        { "tmp/tmp.cJo4Vg/x","not-forbidden/LPT11",
+          "tmp/tmp.cJo4Vg/x/not-forbidden/LPT11",
+          false },
+        { "tmp/tmp.cJo4Vg/x","not-forbidden/LPT11",
+          "tmp/tmp.cJo4Vg/x/not-forbidden/LPT11",
+          true },
+
+        { "x", "test*test*test",
+          "x/test*test*test", false },
+        { "x", "test*test*test",
+          "x/test_test_test", true },
+
+        { "x", "test\"test\"test",
+          "x/test\"test\"test", false },
+        { "x", "test\"test\"test",
+          "x/test_test_test", true },
+
+        { "x", "test?test?test",
+          "x/test?test?test", false },
+        { "x", "test?test?test",
+          "x/test_test_test", true },
+
+        { "x", "test<test>test",
+          "x/test<test>test", false },
+        { "x", "test<test>test",
+          "x/test_test_test", true },
+
+        { "x", "test>test<test",
+          "x/test>test<test", false },
+        { "x", "test>test<test",
+          "x/test_test_test", true },
+
+        { "x", "test|test|test",
+          "x/test|test|test", false },
+        { "x", "test|test|test",
+          "x/test_test_test", true },
+
+        { "x", "test\\test\\test",
+          "x/test\\test\\test", false },
+        { "x", "test\\test\\test",
+          "x/test_test_test", true }
+    };
+    const unsigned NTESTS = sizeof( test_data ) / sizeof( test_data_t );
+
+    for ( unsigned i = 0; i < NTESTS; ++i ) {
+#ifdef DEBUG_TEST_UNADF_PATH
+        fprintf( stderr, "case %d:\n  input:    %s\n",
+                 i, test_data[ i ].name );
+#endif
+        args.win32_mangle = test_data[ i ].win32_mangle;
+
+        char *const output = output_name( test_data[ i ].path,
+                                          test_data[ i ].name );
+        ck_assert_ptr_nonnull( output );
+
+#ifdef DEBUG_TEST_UNADF_PATH
+        fprintf( stderr, "  output:   %s\n  expected: %s\n",
+                 output, test_data[ i ].output );
+#endif
+        ck_assert_str_eq( test_data[ i ].output, output );
+
+        free(output);
+    }
+}
+END_TEST
+
 
 Suite * unadf_suite(void)
 {
@@ -126,6 +204,10 @@ Suite * unadf_suite(void)
 
     tcase = tcase_create( "unadf test_change_win32_reserved_names" );
     tcase_add_test( tcase, test_change_win32_reserved_names );
+    suite_add_tcase( suite, tcase );
+
+    tcase = tcase_create( "unadf test_output_name" );
+    tcase_add_test( tcase, test_output_name );
     suite_add_tcase( suite, tcase );
 
     return suite;

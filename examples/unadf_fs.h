@@ -27,9 +27,6 @@
 
 #ifdef WIN32
 #  include <windows.h>
-#  define DIRSEP '\\'
-#else
-#  define DIRSEP '/'
 #endif
 
 //#if !defined(__GNUC__)

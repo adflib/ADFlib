@@ -137,7 +137,7 @@ ADF_RETCODE extract_filepath( struct AdfVolume * const vol,
 
     /* skip any leading slashes */
     char *p;
-    for ( p = filepath; *p == DIRSEP; p++ );
+    for ( p = filepath; *p == '/'; p++);
 
     /* switch to root directory */
     adfToRootDir(vol);

@@ -75,8 +75,8 @@ char * output_name( const char *const path,
     /* copy user's extract directory, if needed */
     if (dirlen) {
         strcpy(out, args.extract_dir );
-        if ( out[ dirlen - 1 ] != DIRSEP ) {
-            out[ dirlen++ ] = DIRSEP;
+        if ( out[ dirlen - 1 ] != '/' ) {
+            out[ dirlen++ ] = '/';
             out[ dirlen ] = '\0';
         }
     }
@@ -95,14 +95,6 @@ char * output_name( const char *const path,
     if ( args.win32_mangle )
         // mangle only amiga part of the path (not user-provided parameter)
         fix_win32_path( outpath_amiga );
-
-    /* translate '/' to platform's directory path separator (needed only on Windows) */
-#ifdef _WIN32
-#warning "output_name() - windows path separator"
-    for ( char *s = outpath_amiga; *s; s++ )
-        if ( *s == '/' )
-            *s = DIRSEP;
-#endif
 
     /* search for "../" and change to "xx" to stop directory traversal */
     for ( char *o = &out[ dirlen ]; *o; o++ ) {
@@ -208,7 +200,7 @@ static void fix_win32_path( char *const path )
         if ( nextsep ) {
             *nextsep = '\0';
             fix_win32_name( name );
-            *nextsep = DIRSEP;
+            *nextsep = '/';
             name = nextsep + 1;
         } else {
             fix_win32_name( name );

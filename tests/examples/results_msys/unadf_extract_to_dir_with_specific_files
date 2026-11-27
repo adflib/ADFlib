@@ -1,5 +1,5 @@
 Device : 880 KiB floppy. Cylinders = 80, Heads = 2, Sectors = 11. Volumes = 1
 Volume : 880 KiB floppy, "cshell" between sectors [0-1759]. OFS. Filled at 75.2%.
-x - TEMPDIR/x\csh
-x - TEMPDIR/x\s\startup-sequence
-x - TEMPDIR/x\devs\system-configuration
+x - TEMPDIR/x/csh
+x - TEMPDIR/x/s/startup-sequence
+x - TEMPDIR/x/devs/system-configuration

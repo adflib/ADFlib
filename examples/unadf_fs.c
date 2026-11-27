@@ -146,11 +146,11 @@ int make_dir_tree( const char * const dirpath,
         if ( *p == '\0' )
             return mkdir_if_needed( path, perms );
 
-        if ( *p == DIRSEP ) {
+        if ( *p == '/') {
                 *p = 0;
                 if ( mkdir_if_needed( path, perms ) != 0 )
                     return -1;
-                *p = DIRSEP;
+                *p = '/';
         }
     }
 
@@ -220,12 +220,12 @@ int make_parent_dir_path( char * const path,
 #ifdef DEBUG_UNADF
     fprintf( stderr, "%s: '%s'\n", __func__, path );
 #endif
-    char *last_sep = strrchr( path, DIRSEP );
+    char *last_sep = strrchr( path, '/');
     int rc = 0;
     if ( last_sep ) {
         *last_sep = '\0';                 // temp. cut off leaf name
         rc = make_dir_tree( path, perms );
-        *last_sep = DIRSEP;
+        *last_sep = '/';
     }
 
     return rc;

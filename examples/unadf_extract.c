@@ -205,14 +205,13 @@ ADF_RETCODE extract_file( struct AdfVolume * const vol,
              __func__, filename, out );
 #endif
 
-    ADF_RETCODE rc = ADF_RC_OK;
-
     struct AdfFile * const f = adfFileOpen(vol, filename, ADF_FILE_MODE_READ);
     if ( f == NULL ) {
         fprintf(stderr, "%s: can't find file %s in volume\n", args.adf_file, filename);
-        rc = ADF_RC_ERROR;
-        goto clean_up;
+        return ADF_RC_ERROR;
     }
+
+    ADF_RETCODE rc = ADF_RC_OK;
 
     /* open local file for writing */
     int fd = 0;

@@ -3,7 +3,13 @@
 # Test building configuration
 #
 
-find_program (BASH_PROGRAM bash)
+find_program (BASH_PROGRAM bash
+# https://stackoverflow.com/questions/75700935/cmake-execute-process-of-shell-scripts-through-bash-on-windows-eats-exit-codes
+        NAMES bash bash.exe git-bash
+        HINTS
+            "C:/Program Files/Git/bin"
+        REQUIRED
+)
 
 include_directories (
   ${PROJECT_SOURCE_DIR}/src

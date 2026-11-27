@@ -1,4 +1,12 @@
 
+find_program (BASH_PROGRAM bash
+# https://stackoverflow.com/questions/75700935/cmake-execute-process-of-shell-scripts-through-bash-on-windows-eats-exit-codes
+        NAMES bash bash.exe git-bash
+        HINTS
+            "C:/Program Files/Git/bin"
+        REQUIRED
+)
+
 file (
   COPY ${PROJECT_SOURCE_DIR}/tests/examples2
   DESTINATION ${PROJECT_BINARY_DIR}/tests/

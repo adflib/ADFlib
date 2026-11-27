@@ -33,6 +33,7 @@ typedef enum {
 
     ADF_RC_MALLOC          = 1,
     ADF_RC_VOLFULL         = 2,
+    ADF_RC_INVALID_NAME    = 3,
 
     ADF_RC_FOPEN           = 1 << 10,
     ADF_RC_NULLPTR         = 1 << 12,

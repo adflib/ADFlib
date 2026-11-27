@@ -68,7 +68,7 @@ void adfEnvInitDefault(void)
     adfEnv.useProgressBar = false;
     adfEnv.ignoreChecksumErrors = false;
     adfEnv.quiet          = false;
-
+    adfEnv.allowForbiddenCharacters = false;
 /*    sprintf(str,"ADFlib %s (%s)",adfGetVersionNumber(),adfGetVersionDate());
     (*adfEnv.vFct)(str);
 */
@@ -127,6 +127,9 @@ ADF_RETCODE adfEnvSetProperty( const ADF_ENV_PROPERTY  property,
         adfEnv.ignoreChecksumErrors =  (bool) newval;
         break;
     case ADF_PR_QUIET:
+        adfEnv.quiet =  (bool) newval;
+        break;
+    case ADF_PR_ALLOW_FORBIDDEN_CHARS:
         adfEnv.quiet =  (bool) newval;
         break;
     default:

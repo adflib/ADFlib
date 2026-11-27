@@ -502,6 +502,19 @@ ADF_SECTNUM adfCreateEntry( struct AdfVolume * const      vol,
         return -1;
     }
 
+    // check forbidden characters (":" and "/")
+    for ( const char *ch = name; *ch != '\0'; ch++ ) {
+        if ( *ch == ':' || *ch == '/' )
+            if ( adfEnv.allowForbiddenCharacters ) {
+                adfEnv.wFct( "%s: the name '%s' contains forbidden characters "
+                             "(either ':' or '/').", __func__, name );
+            } else {
+                adfEnv.eFct( "%s: the name '%s' contains forbidden characters "
+                             "(either ':' or '/').", __func__, name );
+                return -1;
+            }
+    }
+
     ADF_RETCODE  rc;
     ADF_SECTNUM  newSect;
     char  name2[ ADF_MAX_NAME_LEN + 1 ],
@@ -708,6 +721,19 @@ ADF_RETCODE adfRenameEntry( struct AdfVolume * const  vol,
         adfEnv.eFct( "%s: name '%s' is too long (%u > max. %d characters).",
                      __func__, newName, len, ADF_MAX_NAME_LEN );
         return ADF_RC_NAME_TOO_LONG;
+    }
+
+    // check forbidden characters (":" and "/")
+    for ( const char *ch = newName; *ch != '\0'; ch++ ) {
+        if ( *ch == ':' || *ch == '/' )
+            if ( adfEnv.allowForbiddenCharacters ) {
+                adfEnv.wFct( "%s: the name '%s' contains forbidden characters "
+                             "(either ':' or '/').", __func__, newName );
+            } else {
+                adfEnv.eFct( "%s: the name '%s' contains forbidden characters "
+                             "(either ':' or '/').", __func__, newName );
+                return ADF_RC_INVALID_NAME;
+            }
     }
 
     struct AdfEntryBlock parent, previous, entry, nParent;

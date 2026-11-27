@@ -42,7 +42,10 @@ typedef enum {
     ADF_PR_RWACCESS               = 9,
     ADF_PR_USE_RWACCESS           = 10,
     ADF_PR_IGNORE_CHECKSUM_ERRORS = 11,
-    ADF_PR_QUIET                  = 12
+    ADF_PR_QUIET                  = 12,
+    ADF_PR_ALLOW_FORBIDDEN_CHARS  = 13   /* allow to create entries with names
+                                            containing ":" or "/" (forbidden
+                                            in AmigaDOS) */
 } ADF_ENV_PROPERTY;
 
 //typedef void (*AdfLogFct)(const char * const txt);
@@ -72,6 +75,7 @@ struct AdfEnv {
     bool               ignoreChecksumErrors;
 
     bool               quiet;          /* true disables warning/error messages */
+    bool               allowForbiddenCharacters;
 };
 
 

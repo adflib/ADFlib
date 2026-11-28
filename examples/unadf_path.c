@@ -91,6 +91,13 @@ char * output_name( const char *const path,
     }
     strcat( outpath_amiga, name );
 
+    char *const out_orig = strdup( out );
+    if ( out_orig == NULL ) {
+        free( out );
+        print_error( args.adf_file );
+        exit(1);
+    }
+
     /* alter paths that are a problem for Windows */
     if ( args.win32_mangle )
         // mangle only amiga part of the path (not user-provided parameter)
@@ -103,6 +110,11 @@ char * output_name( const char *const path,
             o += 2;
         }
     }
+
+    if ( strcmp( out_orig, out ) != 0 ) {
+        fprintf(stderr, "Warning - pathname altered: '%s' -> '%s'\n", out_orig, out );
+    }
+    free( out_orig );
 
     return out;
 }

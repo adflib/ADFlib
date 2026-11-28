@@ -60,8 +60,8 @@ ADF_RETCODE adfGetFileBlocks( struct AdfVolume * const                 vol,
                          &dataItemsNum, &extensItemsNum );
     assert( sizeInBlocks == dataItemsNum + extensItemsNum + 1 );  // +1 for file header block
 
-    const int32_t dblocksInHeader = min( dataItemsNum,
-                                         (unsigned) ADF_MAX_DATABLK );
+    const int32_t dblocksInHeader = (int32_t) min( dataItemsNum,
+                                                   (unsigned) ADF_MAX_DATABLK );
     if ( dblocksInHeader != entry->highSeq ) {
         adfEnv.eFct( "%s: inconsistent data in the File Header block "
                      "0x%x (%d, file name: %s), "

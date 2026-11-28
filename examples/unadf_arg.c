@@ -125,7 +125,8 @@ void help(FILE * const stream)
 {
     fprintf(stream,
         "\nunADF - an unzip-like utility for .ADF files.\n\n"
-        "Usage:  unadf [-lrcsmpwV] [-v n] [-d extractdir] dumpname.adf [files-with-path]\n\n"
+        "Usage:\n"
+        "  unadf [-lrcsmpwV] [-v n] [-d extractdir] dumpname.adf [pathnames-to-extract]\n\n"
         "    -l : lists root directory contents\n"
         "    -r : lists directory tree contents\n"
         "    -c : use dircache data (must be used with -l)\n"

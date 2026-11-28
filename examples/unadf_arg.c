@@ -60,13 +60,10 @@ void parse_args( const int                  argc,
             case 'd':
                 args.extract_dir = argv[i + 1];
                 break;
-            //default: /* unknown option - show help and exit */
-            //    help();
-            //    exit(1);
+            default: ;
             }
 
             i++;                            // skip to next arg
-            //j = strlen(argv[i]) - 1;      // result of this not used anywhere(???)
             continue;
         }
 

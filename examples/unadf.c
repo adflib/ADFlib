@@ -131,7 +131,7 @@ int main( const int          argc,
                 strncpy( filepath, node->content, PATH_MAX );
                 filepath[ PATH_MAX ] = '\0';
 
-                if ( extract_filepath( vol, filepath ) != ADF_RC_OK )
+                if ( extract_path( vol, filepath ) != ADF_RC_OK )
                     nerrors++;
 
                 if ( args.pipe_mode ) {

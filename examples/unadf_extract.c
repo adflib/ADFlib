@@ -123,21 +123,26 @@ ADF_RETCODE extract_tree( struct AdfVolume * const vol,
     return ( nerrors == 0 ? ADF_RC_OK : ADF_RC_ERROR );
 }
 
-/* follows a path to a file on disk and extracts just that file */
-ADF_RETCODE extract_filepath( struct AdfVolume * const vol,
-                              char * const             filepath )
+/* follows a path to a directory or a file on ADF volume and extracts just that */
+ADF_RETCODE extract_path( struct AdfVolume * const vol,
+                          char * const             path )
 {
 #ifdef DEBUG_UNADF
-    fprintf( stderr, "%s: path '%s'\n", __func__, filepath );
+    fprintf( stderr, "%s: path '%s'\n", __func__, path );
 #endif
-    assert( filepath != NULL );
+    assert( path != NULL );
+    assert( *path != '\0' );
     assert( vol != NULL );
 
     ADF_RETCODE rc = ADF_RC_OK;
 
     /* skip any leading slashes */
     char *p;
-    for ( p = filepath; *p == '/'; p++);
+    for ( p = path; *p == '/'; p++);
+
+    // remove all trailing slashes
+    for( char *s = &path[ strlen( path ) - 1 ]; s >= path && *s == '/'; s-- )
+        *s = '\0';
 
     /* switch to root directory */
     adfToRootDir(vol);
@@ -150,7 +155,7 @@ ADF_RETCODE extract_filepath( struct AdfVolume * const vol,
             if (*element) {
                 if (adfChangeDir(vol, element) != ADF_RC_OK) {
                     fprintf(stderr, "%s: can't find directory %s in volume\n",
-                            args.adf_file, filepath);
+                            args.adf_file, path);
                     return ADF_RC_ERROR;
                 }
             }
@@ -161,35 +166,58 @@ ADF_RETCODE extract_filepath( struct AdfVolume * const vol,
 
     /* extract the file using the final path element */
     if (*element) {
-        struct AdfEntry * const entry = malloc(sizeof(struct AdfEntry));
-        if (adfGetEntry(vol, vol->curDirPtr, element, entry) != ADF_RC_OK) {
-            fprintf(stderr, "%s: can't get file permissions for %s\n",
-                    args.adf_file, filepath);
+        struct AdfEntry * const entry = malloc( sizeof(struct AdfEntry) );
+        ADF_RETCODE rc = adfGetEntry( vol, vol->curDirPtr, element, entry );
+        if ( rc != ADF_RC_OK ) {
+            fprintf(stderr, "%s: can't get entry information for %s\n",
+                    args.adf_file, path);
             free( entry );
-            return ADF_RC_ERROR;
+            return rc;
         }
 
-        char *out;
-        if (element == filepath) {
-            /* no directory parts, just a filename */
-            out = output_name("", element);
-        }
-        else {
-            element[-1] = '\0'; /* split path and file */
-            out = output_name(filepath, element);
-        }
+        if ( entry->type == ADF_ST_FILE ) {
+            char *out;
+            if ( element == path ) {
+                /* no directory parts, just a filename */
+                out = output_name( "", element );
+            }
+            else {
+                element[-1] = '\0'; /* split path and file */
+                out = output_name( path, element );
+                //element[-1] = '/';
+            }
 
-        if ( !args.pipe_mode &&
-             make_parent_dir_path( out, DEFAULT_DIR_MODE ) != 0 )
-        {
-            adfFreeEntry(entry);
+            if ( !args.pipe_mode &&
+                 make_parent_dir_path( out, DEFAULT_DIR_MODE ) != 0 )
+            {
+                adfFreeEntry(entry);
+                free(out);
+                return ADF_RC_ERROR;
+            }
+
+            // extract a single file
+            rc = extract_file( vol, element, out, permissions( entry ) );
             free(out);
-            return ADF_RC_ERROR;
+        }
+        else if ( entry->type == ADF_ST_DIR ) {
+            // extract sub-dir. tree
+            if ( adfChangeDir(vol, element) != ADF_RC_OK) {
+                fprintf(stderr, "%s: can't find directory '%s' in volume\n",
+                        args.adf_file, path);
+                adfFreeEntry( entry );
+                return ADF_RC_ERROR;
+            }
+
+            struct AdfList * const list = adfGetRDirEnt( vol, vol->curDirPtr, true );
+            rc = extract_tree( vol, list, path );
+            adfFreeDirList( list );
+        } else {
+            rc = ADF_RC_ERROR;
+            fprintf( stderr, "'%s' is neither a file nor a directory, skipping...\n",
+                     path );
         }
 
-        rc = extract_file(vol, element, out, permissions(entry));
         adfFreeEntry(entry);
-        free(out);
     }
 
     return rc;

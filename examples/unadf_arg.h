@@ -44,7 +44,7 @@ struct Args {
 
     int vol_number;
 
-    struct AdfList *file_list;
+    struct AdfList *path_list;
 };
 
 extern struct Args args;

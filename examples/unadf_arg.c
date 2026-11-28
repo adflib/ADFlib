@@ -115,8 +115,8 @@ void parse_args( const int                  argc,
     /* list of files to extract can follow ADF filename */
     for ( struct AdfList *list = NULL; i < argc; i++) {
         list = adfListNewCell(list, argv[i]);
-        if ( !args.file_list ) {
-            args.file_list = list;
+        if ( !args.path_list ) {
+            args.path_list = list;
         }
     }
 }

@@ -88,7 +88,7 @@ int main( const int          argc,
         print_volume(vol);
     }
 
-    if ( args.pipe_mode && !args.file_list ) {
+    if ( args.pipe_mode && !args.path_list ) {
         fprintf(stderr, "can't use pipe mode without giving a file name to extract\n");
         rc = EXIT_FAILURE;
         goto clean_up;
@@ -116,22 +116,22 @@ int main( const int          argc,
         }
     }
     else {
-        /* extract files */
-        if ( args.file_list ) {
-            /* extract list of files given on command line */
-            char filepath[PATH_MAX + 1];
+        /* extract specified paths (files and/or directories) */
+        if ( args.path_list ) {
+            /* extract list of paths given on command line */
+            char path[PATH_MAX + 1];
             unsigned nerrors = 0;
-            for ( struct AdfList *node = args.file_list; node; node = node->next ) {
+            for ( struct AdfList *node = args.path_list; node; node = node->next ) {
                 if ( strlen( node->content ) > PATH_MAX ) {
                     fprintf( stderr, "Path too long, error: '%s'\n",
                              (const char *) node->content );
                     nerrors++;
                     continue;
                 }
-                strncpy( filepath, node->content, PATH_MAX );
-                filepath[ PATH_MAX ] = '\0';
+                strncpy( path, node->content, PATH_MAX );
+                path[ PATH_MAX ] = '\0';
 
-                if ( extract_path( vol, filepath ) != ADF_RC_OK )
+                if ( extract_path( vol, path ) != ADF_RC_OK )
                     nerrors++;
 
                 if ( args.pipe_mode ) {
@@ -158,7 +158,8 @@ clean_up:
 clean_up_dev:
     if (dev && dev->mounted) adfDevUnMount(dev);
     if (dev) adfDevClose(dev);
-    if ( args.file_list ) adfListFree( args.file_list );
+    if ( args.path_list )
+        adfListFree( args.path_list );
     adfLibCleanUp();
 
     return rc;

@@ -101,7 +101,12 @@ static struct AdfDevice * adfCreateDumpDevice( const char * const  filename,
         return NULL;
     }
 
-    fclose( *fd );
+    if ( fclose( *fd ) != 0 ) {
+        free( dev->drvData );
+        free( dev );
+        adfEnv.eFct("%s: fclose", __func__ );
+        return NULL;
+    }
 
     *fd = fopen( filename, "rb+" );
     if ( ! *fd ) {

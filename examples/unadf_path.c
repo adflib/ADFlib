@@ -21,6 +21,8 @@
  *
  */
 
+#define _POSIX_C_SOURCE 200809L
+
 #include "unadf_path.h"
 
 #include "unadf_arg.h"

@@ -165,6 +165,7 @@ ADF_RETCODE extract_filepath( struct AdfVolume * const vol,
         if (adfGetEntry(vol, vol->curDirPtr, element, entry) != ADF_RC_OK) {
             fprintf(stderr, "%s: can't get file permissions for %s\n",
                     args.adf_file, filepath);
+            free( entry );
             return ADF_RC_ERROR;
         }
 

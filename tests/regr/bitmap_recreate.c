@@ -222,9 +222,16 @@ ADF_RETCODE copy_file( const char * const dst_fname,
             break;
         }
     }
+
     fclose( src );
-    fclose( dst );
-    log_info( "Done!\n" );
+    if ( fclose( dst ) != 0 ) {
+        log_error( "error writing (fclose) copy to %s\n", dst_fname );
+        status = ADF_RC_ERROR;
+    }
+
+    if ( status == ADF_RC_OK )
+        log_info( "Done!\n" );
+
     return status;
 }
 

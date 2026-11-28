@@ -192,7 +192,10 @@ static struct AdfDevice * adfDevDumpOpen( const char * const   name,
  */
 static ADF_RETCODE adfReleaseDumpDevice( struct AdfDevice * const  dev )
 {
-    fclose( ( (struct DevDumpData *) dev->drvData )->fd );
+    if ( fclose( ( (struct DevDumpData *) dev->drvData )->fd ) != 0 ) {
+        adfEnv.eFct( "%s: fclose", __func__ );
+        return ADF_RC_ERROR;
+    }
 
     if ( dev->mounted )
         adfDevUnMount( dev );

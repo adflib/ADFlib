@@ -181,6 +181,9 @@ int make_dir_tree( const char * const dirpath,
 int mkdir_if_needed( const char * const path,
                      const mode_t       perms )
 {
+    if ( path == NULL )
+        return -1;
+
 #ifdef DEBUG_UNADF
     fprintf( stderr, "%s: '%s': ", __func__, path );
 #endif
@@ -217,6 +220,9 @@ int mkdir_if_needed( const char * const path,
 int make_parent_dir_path( char * const path,
                           const mode_t perms )
 {
+    if ( path == NULL )
+        return -1;
+
 #ifdef DEBUG_UNADF
     fprintf( stderr, "%s: '%s'\n", __func__, path );
 #endif

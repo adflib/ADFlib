@@ -1,4 +1,4 @@
-.TH UNADF 1 "March 13, 2025"
+.TH UNADF 1 "November 28, 2026"
 .SH NAME
 unadf \- list and extract files from an Amiga Disk File dump
 .SH SYNOPSIS
@@ -15,7 +15,7 @@ unadf \- list and extract files from an Amiga Disk File dump
 .RB [ -v \fIvol\fP ]
 .RB [ -d \fIdir\fP ]
 .I filename.adf
-.RB [ \fIfiles...\fP ]
+.RB [ \fIpaths-to-extract...\fP ]
 
 .br
 .SH DESCRIPTION
@@ -25,7 +25,7 @@ unadf \- list and extract files from an Amiga Disk File dump
 and Amiga hard disks.
 .PP
 By default, \fBunadf\fP extracts all files it finds. To extract only specific
-files, list them with their full path after the dump filename.
+files or directories, list them with their full path after the dump filename.
 .SH OPTIONS
 A summary of options is included below.
 .TP
@@ -66,8 +66,9 @@ Extract to 'dir' directory.
 .br
 .SH AUTHOR
 unadf was originally written by Laurent Clevy <laurent.clevy@club-internet.fr>.
-Current version was developed by Stuart Caie <kyzer@cabextract.org.uk>,
-as a part of the ADFlib (https://github.com/adflib/ADFlib).
+Current version was developed by Stuart Caie <kyzer@cabextract.org.uk> and
+improved by Tomasz Wolak <tomas.wolak@gmail.com>, as a part of the ADFlib
+(https://github.com/adflib/ADFlib).
 
 .PP
 This manual page was written by G\[:u]rkan Seng\[:u]n <gurkan@linuks.mine.nu>,

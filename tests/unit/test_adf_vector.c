@@ -18,20 +18,20 @@ START_TEST( test_adf_vector )
     // empty
     vector = adfVectorCreate( 0, sizeof(char *) );
     ck_assert_ptr_null( vector.items );
-    ck_assert_ptr_nonnull( vector.destroy );
+    ck_assert_ptr_nonnull( (void *) vector.destroy );
 
     vector.destroy( &vector );
     ck_assert_ptr_null( vector.items );
-    ck_assert_ptr_null( vector.destroy );
+    ck_assert_ptr_null( (void *) vector.destroy );
 
     // non-empty
     vector = adfVectorCreate( 256, sizeof(char *) );
     ck_assert_ptr_nonnull( vector.items );
-    ck_assert_ptr_nonnull( vector.destroy );
+    ck_assert_ptr_nonnull( (void *) vector.destroy );
 
     vector.destroy( &vector );
     ck_assert_ptr_null( vector.items );
-    ck_assert_ptr_null( vector.destroy );
+    ck_assert_ptr_null( (void *) vector.destroy );
 
 }
 END_TEST

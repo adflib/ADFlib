@@ -42,7 +42,7 @@ void print_device( const struct AdfDevice * const dev )
 /* prints one line of information about a volume */
 void print_volume( const struct AdfVolume * const vol )
 {
-    ADF_SECTNUM num_blocks = vol->lastBlock - vol->firstBlock + 1;
+    const ADF_SECTNUM num_blocks = vol->lastBlock - vol->firstBlock + 1;
 
     switch (vol->dev->class) {
     case ADF_DEVCLASS_FLOP:
@@ -78,8 +78,8 @@ void print_tree( const struct AdfList * node,
     for (; node; node = node->next) {
         print_entry(node->content, path);
         if (node->subdir) {
-            struct AdfEntry *e = (struct AdfEntry *) node->content;
-            char *newpath = join_path(path, e->name);
+            struct AdfEntry *const e = (struct AdfEntry *) node->content;
+            char *const newpath = join_path(path, e->name);
             print_tree(node->subdir, newpath);
             free(newpath);
         }
@@ -90,8 +90,9 @@ void print_tree( const struct AdfList * node,
 void print_entry( const struct AdfEntry * const e,
                   const char * const            path )
 {
-    bool is_dir = e->type == ADF_ST_DIR;
-    bool print_comment = args.show_comments && e->comment && *e->comment;
+    const bool
+        is_dir = e->type == ADF_ST_DIR,
+        print_comment = args.show_comments && e->comment && *e->comment;
 
     /* do not print the links entries, ADFlib do not support them yet properly */
     if (e->type == ADF_ST_LFILE || e->type == ADF_ST_LDIR || e->type == ADF_ST_LSOFT) {

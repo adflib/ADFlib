@@ -77,8 +77,8 @@ ADF_RETCODE extract_tree( struct AdfVolume * const vol,
         if ( !args.pipe_mode &&
              make_parent_dir_path( out, DEFAULT_DIR_MODE ) != 0 )
         {
+            // if parent dir. cannot be created - cannot extract
             nerrors++;
-            // if parent dir cannot be created - cannot extract
             free(out);
             continue;
         }

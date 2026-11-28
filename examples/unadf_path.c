@@ -46,7 +46,7 @@ static void fix_win32_path( char *const name );
 char * join_path( const char *const path,
                   const char *const file )
 {
-    char *newpath = malloc(strlen(path) + strlen(file) + 2);
+    char *const newpath = malloc(strlen(path) + strlen(file) + 2);
     if (!newpath) {
         print_error( args.adf_file );
         exit(1);
@@ -156,13 +156,13 @@ void replace_win32_forbidden_characters( char *const name )
 void change_win32_reserved_names( char *const name )
 {
     /* temporarily remove file extension */
-    char *ext = strrchr(name, '.');
+    char *const ext = strrchr(name, '.');
     if (ext) {
         *ext = '\0';
     }
 
     /* is the name (excluding extension) a reserved name in Windows? */
-    const char *reserved_names[] = {
+    const char *const reserved_names[] = {
         "CON", "PRN", "AUX", "NUL",
         "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
         "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"

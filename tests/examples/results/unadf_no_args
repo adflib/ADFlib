@@ -1,7 +1,8 @@
 
 unADF - an unzip-like utility for .ADF files.
 
-Usage:  unadf [-lrcsmpwV] [-v n] [-d extractdir] dumpname.adf [files-with-path]
+Usage:
+  unadf [-lrcsmpwV] [-v n] [-d extractdir] dumpname.adf [pathnames-to-extract]
 
     -l : lists root directory contents
     -r : lists directory tree contents

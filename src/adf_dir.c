@@ -504,7 +504,7 @@ ADF_SECTNUM adfCreateEntry( struct AdfVolume * const      vol,
 
     // check forbidden characters (":" and "/")
     for ( const char *ch = name; *ch != '\0'; ch++ ) {
-        if ( *ch == ':' || *ch == '/' )
+        if ( *ch == ':' || *ch == '/' ) {
             if ( adfEnv.allowForbiddenCharacters ) {
                 adfEnv.wFct( "%s: the name '%s' contains forbidden characters "
                              "(either ':' or '/').", __func__, name );
@@ -513,6 +513,7 @@ ADF_SECTNUM adfCreateEntry( struct AdfVolume * const      vol,
                              "(either ':' or '/').", __func__, name );
                 return -1;
             }
+        }
     }
 
     ADF_RETCODE  rc;
@@ -725,7 +726,7 @@ ADF_RETCODE adfRenameEntry( struct AdfVolume * const  vol,
 
     // check forbidden characters (":" and "/")
     for ( const char *ch = newName; *ch != '\0'; ch++ ) {
-        if ( *ch == ':' || *ch == '/' )
+        if ( *ch == ':' || *ch == '/' ) {
             if ( adfEnv.allowForbiddenCharacters ) {
                 adfEnv.wFct( "%s: the name '%s' contains forbidden characters "
                              "(either ':' or '/').", __func__, newName );
@@ -734,6 +735,7 @@ ADF_RETCODE adfRenameEntry( struct AdfVolume * const  vol,
                              "(either ':' or '/').", __func__, newName );
                 return ADF_RC_INVALID_NAME;
             }
+        }
     }
 
     struct AdfEntryBlock parent, previous, entry, nParent;

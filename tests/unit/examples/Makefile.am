@@ -2,7 +2,12 @@
 AUTOMAKE_OPTIONS = subdir-objects
 
 AM_CPPFLAGS = -std=c99 -Wall -Wextra -pedantic \
+    -Wconversion \
+    -Wsign-conversion \
+    -Wsign-compare \
+    -Wchar-subscripts \
     -Werror-implicit-function-declaration \
+    -Werror=format-security \
     -I$(top_srcdir)/src \
     -I$(top_srcdir)/examples
 

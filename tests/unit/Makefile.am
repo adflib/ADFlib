@@ -8,8 +8,14 @@ endif
 AUTOMAKE_OPTIONS = subdir-objects
 
 AM_CPPFLAGS = -std=c99 -Wall -Wextra -pedantic \
+    -Wconversion \
+    -Wsign-conversion \
+    -Wsign-compare \
+    -Wchar-subscripts \
     -Werror-implicit-function-declaration \
-    -I$(top_srcdir)/src -I$(top_srcdir)/src/$(NATIVE_DIR)
+    -Werror=format-security \
+    -I$(top_srcdir)/src \
+    -I$(top_srcdir)/src/$(NATIVE_DIR)
 
 check_PROGRAMS = \
     test_adflib \

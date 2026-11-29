@@ -40,6 +40,8 @@ if ( NOT "${CMAKE_C_COMPILER_ID}" STREQUAL "MSVC" )
       -Wextra
       -Wconversion
       -Wsign-conversion
+      -Wsign-compare
+      -Wchar-subscripts
       -pedantic
       -Werror-implicit-function-declaration
       -Werror=format-security

@@ -1,5 +1,13 @@
 
-AM_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/src/$(NATIVE_DIR)
+AM_CPPFLAGS = -std=c99 -pedantic -Wall -Wextra \
+    -Wconversion \
+    -Wsign-conversion \
+    -Wsign-compare \
+    -Wchar-subscripts \
+    -Werror-implicit-function-declaration \
+    -Werror=format-security \
+    -I$(top_srcdir)/src \
+    -I$(top_srcdir)/src/$(NATIVE_DIR)
 
 bin_PROGRAMS = \
 	adfbitmap \

@@ -44,6 +44,13 @@ START_TEST( test_replace_win32_forbidden_characters )
 
         // extension
         { "mul.tiple.dots", "mul.tiple.dots" },
+
+        // > 127 - unchanged
+        // (examples/test cases from Amiga Locales WB3.0)
+        { "espa""\xf1""ol", "espa""\xf1""ol" },
+        { "fran""\xe7""ais", "fran""\xe7""ais" },
+        { "portug""\xea""se", "portug""\xea""se" },
+        { "\xf6""sterreich", "\xf6""sterreich" }
     };
     const unsigned NTESTS = sizeof( test_data ) / sizeof( test_data_t );
 

@@ -151,8 +151,8 @@ void fix_win32_name( char *const name )
 void replace_win32_forbidden_characters( char *const name )
 {
     /* work forwards through name, replacing forbidden characters */
-    char *o;
-    for (o = name; *o; o++) {
+    unsigned char *o;
+    for (o = (unsigned char *) name; *o; o++) {
         if (*o < 32   || *o == ':' || *o == '*' || *o == '"' || *o == '?' ||
             *o == '<' || *o == '>' || *o == '|' || *o == '/' || *o == '\\')
         {
@@ -160,7 +160,7 @@ void replace_win32_forbidden_characters( char *const name )
         }
     }
     /* work backwards through name, replacing forbidden trailing chars */
-    for (o--; o >= name && (*o == '.' || *o == ' '); o--) {
+    for (o--; o >= (unsigned char *) name && (*o == '.' || *o == ' '); o--) {
        *o = '_';
     }
 }

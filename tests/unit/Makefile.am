@@ -7,13 +7,15 @@ endif
 
 AUTOMAKE_OPTIONS = subdir-objects
 
-AM_CPPFLAGS = -std=c99 -Wall -Wextra -pedantic \
+AM_CFLAGS = -std=c99 -Wall -Wextra -pedantic \
     -Wconversion \
     -Wsign-conversion \
     -Wsign-compare \
     -Wchar-subscripts \
     -Werror-implicit-function-declaration \
-    -Werror=format-security \
+    -Werror=format-security
+
+AM_CPPFLAGS = \
     -I$(top_srcdir)/src \
     -I$(top_srcdir)/src/$(NATIVE_DIR)
 

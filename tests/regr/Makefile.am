@@ -1,14 +1,14 @@
 
-
-AM_CPPFLAGS = -D_XOPEN_SOURCE -D_SVID_SOURCE -D_BSD_SOURCE -D_DEFAULT_SOURCE \
-    -D_GNU_SOURCE
 AM_CFLAGS = -std=c99 -pedantic -Wall -Wextra \
     -Wconversion \
     -Wsign-conversion \
     -Wsign-compare \
     -Wchar-subscripts \
     -Werror-implicit-function-declaration \
-    -Werror=format-security \
+    -Werror=format-security
+
+AM_CPPFLAGS = \
+    -D_POSIX_C_SOURCE=200809L \
     -I$(top_srcdir)/src
 
 check_PROGRAMS = \

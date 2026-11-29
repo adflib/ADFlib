@@ -37,6 +37,8 @@ add_compile_options (
 if ( NOT "${CMAKE_C_COMPILER_ID}" STREQUAL "MSVC" )
     message ( STATUS "Setting additional compiler options/checks (mainly for gcc and clang)" )
     add_compile_options (
+      -std=c99
+      -D_POSIX_C_SOURCE=200809L   # for strdup, stpncpy, PATH_MAX
       -Wextra
       -Wconversion
       -Wsign-conversion

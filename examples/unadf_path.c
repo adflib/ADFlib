@@ -31,13 +31,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef WIN32
+#ifdef _WIN32
 #  if defined _MSC_VER
 #    define strcasecmp _stricmp
 #  endif
 #else
 #  include <strings.h>
-#endif  // WIN32
+#endif  // _WIN32
 
 static void fix_win32_path( char *const name );
 

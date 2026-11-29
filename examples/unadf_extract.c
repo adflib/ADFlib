@@ -35,7 +35,7 @@
 
 #define EXTRACT_BUFFER_SIZE 8192
 
-#ifdef WIN32
+#ifdef _WIN32
 
  //#if !defined(__GNUC__)
 #if !defined(__MINGW32__) && !defined(_CYGWIN)
@@ -49,7 +49,7 @@
 # define O_BINARY 0
 # endif
 
-#endif  // WIN32
+#endif  // _WIN32
 
 #define DEFAULT_DIR_MODE 0777  // temp. directory permissions (before extracting
                                // its contents ("w" is needed for extraction)

@@ -31,7 +31,7 @@
 #include <unistd.h>
 #endif
 
-#ifndef WIN32
+#ifndef _WIN32
 #include <libgen.h>
 #endif
 

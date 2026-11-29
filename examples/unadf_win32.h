@@ -23,7 +23,7 @@
 
 #pragma once
 
-#if defined(WIN32) && !defined(_CYGWIN)
+#if defined(_WIN32) && !defined(_CYGWIN)
 
 #include <sys/utime.h>
 

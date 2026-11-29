@@ -23,7 +23,7 @@
 
 #include "unadf_win32.h"
 
-#if defined(WIN32) && !defined(_CYGWIN)
+#if defined(_WIN32) && !defined(_CYGWIN)
 
 // utime() does not work on directories on Windows,
 // need a custom implementation

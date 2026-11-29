@@ -25,12 +25,12 @@
 
 #include "adflib.h"
 
-#ifdef WIN32
+#ifdef _WIN32
 #  include <windows.h>
 #endif
 
 //#if !defined(__GNUC__)
-#if defined(WIN32) && !defined(__MINGW32__) && !defined(_CYGWIN)
+#if defined(_WIN32) && !defined(__MINGW32__) && !defined(_CYGWIN)
      typedef uint32_t mode_t;
 #else
 #  include <sys/types.h>

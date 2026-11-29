@@ -29,7 +29,7 @@
 #include <sys/stat.h>
 #include <time.h>
 
-#ifdef WIN32
+#ifdef _WIN32
 //#if !defined(__GNUC__)
 #  if !defined(__MINGW32__) && !defined(_CYGWIN)
 #    include <io.h>         // for open(), write(), ...
@@ -48,7 +48,7 @@
 #  define O_BINARY 0
 #  endif
 
-#endif  // WIN32
+#endif  // _WIN32
 
 
 /* set amiga file date on output file */
@@ -66,7 +66,7 @@ void set_file_date( const char *const             out,
 
     time_t time = mktime(&tm);
 
-#ifdef WIN32
+#ifdef _WIN32
     /* on Windows, don't allow dates earlier than 1 Jan 1980 */
     if (time < 315532800) {
         time = 315532800;

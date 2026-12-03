@@ -958,6 +958,56 @@ ADF_RETCODE adfSetEntryComment( struct AdfVolume * const  vol,
 
 
 /*
+ * adfSetEntryDate
+ *
+ */
+ADF_RETCODE adfSetEntryDate( struct AdfVolume * const  vol,
+                             const ADF_SECTNUM         parSect,
+                             const char * const        name,
+                             const int32_t             days,
+                             const int32_t             mins,
+                             const int32_t             ticks )
+{
+    struct AdfEntryBlock parent, entry;
+
+    ADF_RETCODE rc = adfReadEntryBlock( vol, parSect, &parent );
+    if ( rc != ADF_RC_OK )
+        return rc;
+
+    const ADF_SECTNUM nSect =
+        adfNameToEntryBlk( vol, parent.hashTable, name, &entry, NULL );
+    if ( nSect == -1 ) {
+        adfEnv.wFct( "%s: entry not found", __func__ );
+        return ADF_RC_ERROR;
+    }
+
+    entry.days  = days;
+    entry.mins  = mins;
+    entry.ticks = ticks;
+
+    if ( entry.secType == ADF_ST_DIR ) {
+        rc = adfWriteDirBlock( vol, nSect, (struct AdfDirBlock*) &entry );
+        if ( rc != ADF_RC_OK )
+            return rc;
+    }
+    else if ( entry.secType == ADF_ST_FILE ) {
+        rc = adfWriteFileHdrBlock( vol, nSect, (struct AdfFileHeaderBlock *) &entry );
+        if ( rc != ADF_RC_OK )
+            return rc;
+    }
+    else {
+        adfEnv.wFct( "%s: entry secType incorrect", __func__ );
+        return ADF_RC_ERROR;
+    }
+
+    if ( adfVolHasDIRCACHE( vol ) )
+        rc = adfUpdateCache( vol, &parent, (struct AdfEntryBlock *) &entry, false );
+
+    return rc;
+}
+
+
+/*
  * adfIsDirEmpty
  *
  */

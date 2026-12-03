@@ -25,6 +25,9 @@ target_link_libraries ( bootdisk adf )
 
 add_executable ( bootdisk2 bootdisk2.c common.c common.h log.c log.h )
 target_link_libraries ( bootdisk2 adf )
+add_executable ( set_entry_date set_entry_date.c common.c common.h log.c log.h )
+target_link_libraries ( set_entry_date adf )
+add_test ( set_entry_date set_entry_date )
 
 add_executable ( cache_crash cache_crash.c )
 target_link_libraries ( cache_crash adf )

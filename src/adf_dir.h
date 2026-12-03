@@ -131,6 +131,13 @@ ADF_PREFIX ADF_RETCODE adfSetEntryComment( struct AdfVolume * const  vol,
                                            const char * const        name,
                                            const char * const        newCmt );
 
+ADF_PREFIX ADF_RETCODE adfSetEntryDate( struct AdfVolume * const  vol,
+                                        const ADF_SECTNUM         parSect,
+                                        const char * const        name,
+                                        const int32_t             days,
+                                        const int32_t             mins,
+                                        const int32_t             ticks );
+
 /* get directory info/stats */
 bool adfIsDirEmpty( const struct AdfDirBlock * const  dir );
 ADF_PREFIX int adfDirCountEntries( struct AdfVolume * const  vol,

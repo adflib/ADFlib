@@ -410,7 +410,7 @@ ADF_RETCODE adfVolInstallBootBlock( struct AdfVolume * const  vol,
     if ( rc != ADF_RC_OK )
         return rc;
 
-    boot.rootBlock = 880;
+    boot.rootBlock = vol->rootBlock;
     for ( int i = 0; i < 1024 - 12; i++ )         /* bootcode */
         boot.data[ i ] = code[ i + 12 ];
 

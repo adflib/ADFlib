@@ -57,6 +57,13 @@ typedef enum {
     ADF_FILE_MODE_READ      = 0x01,   /* 01 */
     ADF_FILE_MODE_WRITE     = 0x02,   /* 10 */
     //ADF_FILE_MODE_READWRITE = 0x03    /* 11 */
+
+    /* adfFileOpen(): bypass the read protection (adfAccHasR) check when
+       opening a file for reading. Useful for maintenance tools which
+       need to process files regardless of the stored protection bits
+       (eg. copying/unboxing whole volumes, integrity checks). The
+       written protection information is not affected in any way. */
+    ADF_FILE_MODE_IGNORE_PROTECTION = 0x10
 } AdfFileMode;
 
 

@@ -155,7 +155,9 @@ ADF_RETCODE adfCreateFlop( struct AdfDevice * const  dev,
         adfEnv.eFct( "%s: malloc", __func__ );
         return ADF_RC_MALLOC;
     }
-    dev->volList[ 0 ] = adfVolCreate( dev, 0L, 80L, volName, volType );
+    dev->volList[ 0 ] = adfVolCreate( dev, 0L,
+                                      dev->geometry.cylinders,
+                                      volName, volType );
     if ( dev->volList[ 0 ] == NULL ) {
         free( dev->volList );
         return ADF_RC_ERROR;

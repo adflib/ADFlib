@@ -169,6 +169,10 @@ endforeach ( a_file )
 # Test executing configuration
 #
 
+add_executable ( ignore_read_prot ignore_read_prot.c common.c common.h log.c log.h )
+target_link_libraries ( ignore_read_prot adf )
+add_test ( ignore_read_prot ignore_read_prot )
+
 add_test ( floppy.sh ${BASH_PROGRAM} floppy.sh )
 add_test ( bigdev.sh ${BASH_PROGRAM} bigdev.sh )
 add_test ( floppy_overfilling_test floppy_overfilling_test )

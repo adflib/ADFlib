@@ -112,7 +112,9 @@ struct AdfFile * adfFileOpen( struct AdfVolume * const  vol,
         return NULL;
     }
 
-    if ( modeRead && adfAccHasR( entry.access ) ) {
+    if ( modeRead &&
+         ! ( mode & ADF_FILE_MODE_IGNORE_PROTECTION ) &&
+         adfAccHasR( entry.access ) ) {
         adfEnv.wFct( "%s: read access denied to '%s'", __func__, name );
         return NULL;
     }

@@ -26,6 +26,10 @@ target_link_libraries ( bootdisk adf )
 add_executable ( bootdisk2 bootdisk2.c common.c common.h log.c log.h )
 target_link_libraries ( bootdisk2 adf )
 
+add_executable ( bootdisk_ext bootdisk_ext.c log.c log.h )
+target_link_libraries ( bootdisk_ext adf )
+add_test ( bootdisk_ext bootdisk_ext )
+
 add_executable ( cache_crash cache_crash.c )
 target_link_libraries ( cache_crash adf )
 

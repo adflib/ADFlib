@@ -43,6 +43,7 @@ static struct AdfDevMedium {
     { "dd81",   { 81, 2, 11, 512 }, ADF_DEVCLASS_FLOP,     "891 KiB floppy (81 tracks)"      },
     { "dd82",   { 82, 2, 11, 512 }, ADF_DEVCLASS_FLOP,     "902 KiB floppy (82 tracks)"      },
     { "dd83",   { 83, 2, 11, 512 }, ADF_DEVCLASS_FLOP,     "913 KiB floppy (83 tracks)"      },
+    { "dd84",   { 84, 2, 11, 512 }, ADF_DEVCLASS_FLOP,     "924 KiB floppy (84 tracks)"      },
 
     { "hd81",   { 81, 2, 22, 512 }, ADF_DEVCLASS_FLOP,     "1782 KiB floppy (HD, 81 tracks)" },
     { "hd82",   { 82, 2, 22, 512 }, ADF_DEVCLASS_FLOP,     "1804 KiB floppy (HD, 82 tracks)" },

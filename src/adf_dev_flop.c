@@ -106,7 +106,10 @@ ADF_RETCODE adfMountFlop( struct AdfDevice * const  dev )
                                 min( root.nameLen,
                                      (unsigned) ADF_MAX_NAME_LEN ) );
 
-        if ( boot.rootBlock != vol->rootBlock ) {
+        if ( boot.rootBlock != 0 &&              // root block 0 is valid
+                                                 // (on non-bootable volumes)
+             boot.rootBlock != vol->rootBlock )
+        {
             adfEnv.wFct( "%s: rootBlock sector set in bootblock %d, "
                          "different than calculated %d, volume '%s'",
                          __func__, boot.rootBlock, vol->rootBlock, vol->volName );

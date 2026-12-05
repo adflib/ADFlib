@@ -9,7 +9,6 @@ ADF volume info:
   Size:		1760 blocks (0.86 MiB)
   Free space:	1756 blocks (0.86 MiB)
   R/W:		Read only
-		1/01/1978 0:00:00
 
 Bootblock:
   dosType:	DOS. (0x1)
@@ -27,9 +26,6 @@ Rootblock:
   0x138  bmFlag:	0xffffffff
   0x13c  bmPages[ 25 ]:		(see below)
   0x1a0  bmExt:		0x0
-  0x1a4  cDays:		0x0		0
-  0x1a8  cMins:		0x0		0
-  0x1ac  cTicks:	0x0		0
   0x1b0  nameLen:	0xb		11
   0x1b1  diskName:	TestFlopFFS
   0x1d0  r2[8]:			(see below)

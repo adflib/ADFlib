@@ -563,8 +563,8 @@ char * adfVolGetInfo( struct AdfVolume * const  vol )
         "  Free space:\t%u blocks (%4.2f MiB)\n"
         "  R/W:\t\t%s\n"
         "  Created:\t%d/%02d/%02d %d:%02d:%02d\n"
-        "  Last access:\t%d/%02d/%02d %d:%02d:%02d"
-        "\n\t\t%d/%02d/%02d %d:%02d:%02d\n",
+        "  Changed:\t%d/%02d/%02d %d:%02d:%02d\n"
+        "  Root changed:\t%d/%02d/%02d %d:%02d:%02d\n",
         vol->volName, // diskName ?
         vol->dev->class == ADF_DEVCLASS_FLOP     ? "Floppy disk" :
         vol->dev->class == ADF_DEVCLASS_HARDDISK ? "Hard disk partition" :
@@ -606,8 +606,8 @@ char * adfVolGetInfo( struct AdfVolume * const  vol )
         "  Free space:\t%u blocks (%4.2f MiB)\n"
         "  R/W:\t\t%s\n"
         "  Created:\t%d/%02d/%02d %d:%02d:%02d\n"
-        "  Last access:\t%d/%02d/%02d %d:%02d:%02d"
-        "\n\t\t%d/%02d/%02d %d:%02d:%02d\n",
+        "  Changed:\t%d/%02d/%02d %d:%02d:%02d\n"
+        "  Root changed:\t%d/%02d/%02d %d:%02d:%02d\n",
         vol->volName, // diskName ?
         vol->dev->class == ADF_DEVCLASS_FLOP     ? "Floppy disk" :
         vol->dev->class == ADF_DEVCLASS_HARDDISK ? "Hard disk partition" :

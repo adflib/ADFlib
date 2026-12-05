@@ -10,8 +10,8 @@ ADF volume info:
   Free space:	6146 blocks (3.00 MiB)
   R/W:		Read only
   Created:	25/03/2025 17:32:57
-  Last access:	25/03/2025 17:32:58
-		25/03/2025 17:32:58
+  Changed:	25/03/2025 17:32:58
+  Root changed:	25/03/2025 17:32:58
 
 Bootblock:
   dosType:	DOS. (0x2)

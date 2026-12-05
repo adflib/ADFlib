@@ -1,7 +1,10 @@
 cmd(){
-    $adfinfo "$dumpFile" 0 | grep -v \
-      -e Created: -e 'Last access:' -e checkSum: -e calculated -e days: \
-      -e mins: -e ticks: -e coDays: -e coMins -e coTicks
+    $adfinfo "$dumpFile" 0 | \
+      grep -v -e Created: -e Changed: -e 'Root changed:' \
+              -e checkSum: -e calculated \
+              -e cDays: -e cMins: -e cTicks: \
+              -e days: -e mins: -e ticks: \
+              -e coDays: -e coMins -e coTicks
 }
 
 comment(){

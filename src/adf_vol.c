@@ -134,8 +134,12 @@ printf("%3d %x, ",i,vol->bitmapTable[0]->map[i]);
 
     root.nameLen = (uint8_t) strlen( vol->volName );
     memcpy( root.diskName, volName, root.nameLen );
+
     adfTime2AmigaTime( adfGiveCurrentTime(), &root.coDays, &root.coMins,
                        &root.coTicks );
+    root.cDays  = root.coDays;
+    root.cMins  = root.coMins;
+    root.cTicks = root.coTicks;
 
     /* dircache block */
     if ( adfDosFsHasDIRCACHE( volType ) ) {

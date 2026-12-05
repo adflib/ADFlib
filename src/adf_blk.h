@@ -160,16 +160,16 @@ struct AdfRootBlock {
 /*138*/	int32_t	  bmFlag;        /* bitmap flag, -1 means VALID */
 /*13c*/	int32_t	  bmPages[ ADF_BM_PAGES_ROOT_SIZE ];
 /*1a0*/	int32_t	  bmExt;
-/*1a4*/	int32_t	  cDays;         /* creation date FFS and OFS */
+/*1a4*/	int32_t	  cDays;         /* root changed (days after 1 jan 1978) */
 /*1a8*/	int32_t	  cMins;
 /*1ac*/	int32_t	  cTicks;
 /*1b0*/	uint8_t	  nameLen;
 /*1b1*/	char 	  diskName[ ADF_MAX_NAME_LEN + 1 ];
         char	  r2[ 8 ];
-/*1d8*/	int32_t	  days;          /* last access : days after 1 jan 1978 */
+/*1d8*/	int32_t	  days;          /* volume changed (days after 1 jan 1978) */
 /*1dc*/	int32_t	  mins;          /* hours and minutes in minutes */
 /*1e0*/	int32_t	  ticks;         /* 1/50 seconds */
-/*1e4*/	int32_t	  coDays;        /* creation date OFS */
+/*1e4*/	int32_t	  coDays;        /* creation date (days after 1 jan 1978) */
 /*1e8*/	int32_t	  coMins;
 /*1ec*/	int32_t	  coTicks;
         int32_t	  nextSameHash;  /* == 0 */

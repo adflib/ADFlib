@@ -13,7 +13,7 @@ ADF volume info:
 
 Bootblock:
   dosType:	DOS. (0x0)
-  rootBlock:	0x370 (880)
+  rootBlock:	0x0 (0)
 
 Root block sector:	880
 

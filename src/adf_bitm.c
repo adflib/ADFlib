@@ -131,7 +131,8 @@ ADF_RETCODE adfBitmapAllocate( struct AdfVolume * const  vol )
         return ADF_RC_MALLOC;
     }
 
-    bitmap->blocksChg = (bool *) malloc( sizeof(bool) * bitmap->size );
+    /* zero-initialized: no bitmap block is marked as changed until it is modified */
+    bitmap->blocksChg = (bool *) calloc( bitmap->size, sizeof(bool) );
     if ( bitmap->blocksChg == NULL ) {
         free( bitmap->table );
         bitmap->table = NULL;
@@ -144,8 +145,10 @@ ADF_RETCODE adfBitmapAllocate( struct AdfVolume * const  vol )
     }
 
     for ( unsigned i = 0; i < bitmap->size; i++ ) {
+        /* zero-initialized: bits are only ever OR-ed in by adfSetBlockFree(),
+           so uninitialized memory would end up written to the disk */
         bitmap->table[ i ] = (struct AdfBitmapBlock *)
-            malloc( sizeof(struct AdfBitmapBlock) );
+            calloc( 1, sizeof(struct AdfBitmapBlock) );
 
         if ( bitmap->table[ i ] == NULL) {
             free( bitmap->blocksChg );

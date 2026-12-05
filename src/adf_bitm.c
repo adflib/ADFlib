@@ -99,6 +99,15 @@ ADF_RETCODE adfCreateBitmap( struct AdfVolume * const  vol )
     for ( int i = vol->firstBlock + 2; i <= vol->lastBlock - vol->firstBlock; i++ )
         adfSetBlockFree( vol, i );
 
+    /* AmigaDOS (Format) also sets the unused bits at the end of the last
+       bitmap long (beyond the last block) - as seen on real formatted disks */
+    for ( uint32_t bit = (uint32_t) nBlock; bit % 32 != 0; bit++ ) {
+        const uint32_t page = bit / ( ADF_BM_MAP_SIZE * 32 ),
+                       idx  = ( bit / 32 ) % ADF_BM_MAP_SIZE;
+        vol->bitmap.table[ page ]->map[ idx ] |= bitMask[ bit % 32 ];
+        vol->bitmap.blocksChg[ page ] = true;
+    }
+
     return rc;
 }
 

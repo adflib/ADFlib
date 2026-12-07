@@ -292,7 +292,9 @@ ADF_RETCODE adfReadBootBlock( struct AdfVolume * const     vol,
     }
 
     const ADF_SECTNUM rootSectCalculated = adfVolCalcRootBlk( vol );
-    if ( boot->rootBlock != rootSectCalculated ) {
+    if ( boot->rootBlock != 0 &&
+         boot->rootBlock != rootSectCalculated )
+    {
         adfEnv.wFct( " %s : non-standard rootBlock value: %u != expected %u.",
                      __func__, boot->rootBlock, rootSectCalculated );
     }

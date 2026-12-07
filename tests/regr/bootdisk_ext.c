@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
         if ( ! vol ) {
             log_error( "cannot mount volume (%u cyls)\n", cyls );
             status = 1;
-            goto cleanup_dev;
+            goto cleanup_vol;
         }
         uint8_t bootcode[1024];
         if ( adfVolReadBlock( vol, 0, bootcode ) != ADF_RC_OK ||
@@ -49,14 +49,14 @@ int main(int argc, char *argv[])
         {
             log_error( "cannot read bootblock (%u cyls)\n", cyls );
             status = 1;
-            goto cleanup_dev;
+            goto cleanup_vol;
         }
         ADF_RETCODE const irc = adfVolInstallBootBlock( vol, bootcode );
         if ( irc != ADF_RC_OK ) {
             log_error( "adfVolInstallBootBlock failed (%u cyls), rc=%d\n",
                        cyls, (int) irc );
             status = 1;
-            goto cleanup_dev;
+            goto cleanup_vol;
         }
         uint8_t boot2[1024];
         if ( adfVolReadBlock( vol, 0, boot2 ) != ADF_RC_OK ||
@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
         {
             log_error( "cannot re-read bootblock (%u cyls)\n", cyls );
             status = 1;
-            goto cleanup_dev;
+            goto cleanup_vol;
         }
         uint32_t root = ( (uint32_t) boot2[8] << 24 ) |
                         ( (uint32_t) boot2[9] << 16 ) |
@@ -74,14 +74,15 @@ int main(int argc, char *argv[])
             log_error( "bootblock rootBlock %u != volume rootBlock %d (%u cyls)\n",
                        root, vol->rootBlock, cyls );
             status = 1;
-            goto cleanup_dev;
+            goto cleanup_vol;
         }
         log_info( "cyls %u: boot rootBlock=%u, volume rootBlock=%d\n",
                   cyls, root, vol->rootBlock );
+cleanup_vol:
         adfVolUnMount( vol );
-        remove( devname );
 cleanup_dev:
         adfDevClose( dev );
+        remove( devname );
     }
 
 cleanup_env:

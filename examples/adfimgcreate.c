@@ -138,10 +138,10 @@ int main( const int                   argc,
     printf( "Done!\n" );
 
     adfDevUnMount( device );
-    adfDevClose( device );
+    const ADF_RETCODE rc = adfDevClose( device );
     adfLibCleanUp();
 
-    return 0;
+    return ( rc == ADF_RC_OK ? 0 : 1 );
 }
 
 

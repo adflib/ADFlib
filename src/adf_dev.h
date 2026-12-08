@@ -114,7 +114,7 @@ ADF_PREFIX struct AdfDevice * adfDevOpenWithDriver(
     const char * const  name,
     const AdfAccessMode mode );
 
-ADF_PREFIX void adfDevClose( struct AdfDevice * const dev );
+ADF_PREFIX ADF_RETCODE adfDevClose( struct AdfDevice * const dev );
 
 
 ADF_PREFIX int adfDevType( const struct AdfDevice * const dev );

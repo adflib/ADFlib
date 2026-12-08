@@ -108,10 +108,10 @@ struct AdfDevice * adfDevOpenWithDriver( const char * const   driverName,
  *
  * Closes/releases an opened device.
  */
-void adfDevClose( struct AdfDevice * const  dev )
+ADF_RETCODE adfDevClose( struct AdfDevice * const dev )
 {
     if ( dev == NULL )
-        return;
+        return ADF_RC_NULLPTR;
 
     free( dev->rdb.block );
     dev->rdb.block = NULL;
@@ -119,7 +119,7 @@ void adfDevClose( struct AdfDevice * const  dev )
     if ( dev->mounted )
         adfDevUnMount( dev );
 
-    dev->drv->closeDev( dev );
+    return dev->drv->closeDev( dev );
 }
 
 

@@ -36,7 +36,12 @@
 #include <stdlib.h>   // for min(), max() on Windows/MSVC
 
 struct DateTime {
-    int year, mon, day, hour, min, sec;
+    int year,         /* year since 1900 -> year = calendar year - 1900 */
+        mon,          // month, counting from 1, [1..12]
+        day,          // day, counting from 0, [0..31]
+        hour,         // hour [0..23]
+        min,          // minute [0..59]
+        sec;          // seconds [0..60] (60 for leap seconds, after time.h)
 };
 
 

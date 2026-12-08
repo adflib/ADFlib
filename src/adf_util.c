@@ -169,7 +169,7 @@ void adfTime2AmigaTime( struct DateTime  dt,
                         int32_t * const  min,
                         int32_t * const  ticks )
 {
-    int jm[ 12 ] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    const int jm[ 12 ] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
     *min   = dt.hour * 60 + dt.min;            /* mins since midnight */
     *ticks = dt.sec * 50;                      /* ticks since start of minute */
@@ -178,28 +178,16 @@ void adfTime2AmigaTime( struct DateTime  dt,
 
     *day = dt.day - 1;                         /* current month days */
 
-    /* previous months days downto january */
-    if ( dt.mon > 1 ) {                        /* if previous month exists */
-        dt.mon--;
-        if ( dt.mon >= 2 && adfIsLeap( dt.year + 1900 ) )  /* months after a leap february */
-            jm[ 2 - 1 ] = 29;
-        while ( dt.mon > 0 ) {
-            *day = *day + jm[ dt.mon - 1 ];
-            dt.mon--;
-        }
-    }
+    /* previous months of the current year */
+    for ( int m = 1; m < dt.mon; m++ )
+        *day += jm[ m - 1 ];
 
-    /* years days before current year downto 1978 */
-    if ( dt.year > 78 ) {
-        dt.year--;
-        while ( dt.year >= 78 ) {
-            if ( adfIsLeap( dt.year + 1900 ) )
-                *day = *day + 366;
-            else
-                *day = *day + 365;
-            dt.year--;
-        }
-    }
+    if ( dt.mon > 2 && adfIsLeap( dt.year + 1900 ) )  /* past a leap february */
+        *day += 1;
+
+    /* previous years, from 1978 */
+    for ( int y = 1978; y < dt.year + 1900; y++ )
+        *day += adfIsLeap( y ) ? 366 : 365;
 }
 
 

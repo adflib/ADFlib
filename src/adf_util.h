@@ -25,6 +25,7 @@
 #define ADF_UTIL_H
 
 #include "adf_byteorder.h"
+#include "adf_err.h"
 #include "adf_prefix.h"
 #include "adf_types.h"
 
@@ -122,10 +123,10 @@ void adfDays2Date( int32_t      days,
 
 bool adfIsLeap( const int y );
 
-void adfTime2AmigaTime( struct DateTime  dt,
-                        int32_t * const  day,
-                        int32_t * const  min,
-                        int32_t * const  ticks );
+ADF_RETCODE adfTime2AmigaTime( struct DateTime  dt,
+                               int32_t * const  day,
+                               int32_t * const  min,
+                               int32_t * const  ticks );
 
 struct DateTime adfGiveCurrentTime(void);
 

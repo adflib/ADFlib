@@ -47,7 +47,7 @@ START_TEST( test_known_dates )
     const struct Case * const c = &cases[ _i ];
     int32_t day = -1, min = -1, ticks = -1;
 
-    adfTime2AmigaTime( c->dt, &day, &min, &ticks );
+    ck_assert_int_eq( adfTime2AmigaTime( c->dt, &day, &min, &ticks ), ADF_RC_OK );
 
     ck_assert_msg( day == c->day && min == c->min && ticks == c->ticks,
                    "%04d-%02d-%02d %02d:%02d:%02d: got %d/%d/%d, expected %d/%d/%d",
@@ -98,6 +98,30 @@ START_TEST( test_every_second )
 }
 END_TEST
 
+static const struct DateTime invalid[] = {
+    {   77, 12, 31, 23, 59, 59 },   /* just before the epoch */
+    {    0,  1,  1,  0,  0,  0 },
+    { 8100,  1,  1,  0,  0,  0 },   /* year 10000 */
+    {  100,  0,  1,  0,  0,  0 },   {  100, 13,  1,  0,  0,  0 },
+    {  100,  1,  0,  0,  0,  0 },   {  100,  1, 32,  0,  0,  0 },
+    {  100,  4, 31,  0,  0,  0 },
+    {  126,  2, 29,  0,  0,  0 },   {  200,  2, 29,  0,  0,  0 },
+    {  100,  1,  1, -1,  0,  0 },   {  100,  1,  1, 24,  0,  0 },
+    {  100,  1,  1,  0, -1,  0 },   {  100,  1,  1,  0, 60,  0 },
+    {  100,  1,  1,  0,  0, -1 },   {  100,  1,  1,  0,  0, 60 },
+};
+
+START_TEST( test_invalid_input )
+{
+    int32_t day = -1, min = -1, ticks = -1;
+
+    ck_assert_int_eq( adfTime2AmigaTime( invalid[ _i ], &day, &min, &ticks ), ADF_RC_ERROR );
+    ck_assert_int_eq( day, 0 );
+    ck_assert_int_eq( min, 0 );
+    ck_assert_int_eq( ticks, 0 );
+}
+END_TEST
+
 int main( void )
 {
     Suite * const suite = suite_create( "adfTime2AmigaTime" );
@@ -107,6 +131,8 @@ int main( void )
                          (int) ( sizeof cases / sizeof cases[ 0 ] ) );
     tcase_add_test( tc, test_every_day );
     tcase_add_test( tc, test_every_second );
+    tcase_add_loop_test( tc, test_invalid_input, 0,
+                         (int) ( sizeof invalid / sizeof invalid[ 0 ] ) );
     suite_add_tcase( suite, tc );
 
     SRunner * const runner = srunner_create( suite );

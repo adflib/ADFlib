@@ -159,17 +159,42 @@ struct DateTime adfGiveCurrentTime(void)
 }
 
 
+/* dt.year: years since 1900; dt.mon: 1..12; valid from 1978-01-01.
+   Returns false and sets all outputs to 0 on invalid input.
+   Needs <stdbool.h>, <stdint.h>, struct DateTime and adfIsLeap(calendar year). */
+static bool adfIsValidDateTime( const struct DateTime dt )
+{
+    const int jm[ 12 ] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+
+    /* 1978 .. 9999 */
+    if ( dt.year < 78 || dt.year > 8099 || dt.mon < 1 || dt.mon > 12 )
+        return false;
+
+    const int mdays = jm[ dt.mon - 1 ] +
+        ( dt.mon == 2 && adfIsLeap( dt.year + 1900 ) ? 1 : 0 );
+
+    return dt.day  >= 1 && dt.day  <= mdays &&
+           dt.hour >= 0 && dt.hour <= 23 &&
+           dt.min  >= 0 && dt.min  <= 59 &&
+           dt.sec  >= 0 && dt.sec  <= 59;
+}
+
 /*
  * adfTime2AmigaTime
  *
  * converts date and time (dt) into Amiga format : day, min, ticks
  */
-void adfTime2AmigaTime( struct DateTime  dt,
-                        int32_t * const  day,
-                        int32_t * const  min,
-                        int32_t * const  ticks )
+ADF_RETCODE adfTime2AmigaTime( struct DateTime  dt,
+                               int32_t * const  day,
+                               int32_t * const  min,
+                               int32_t * const  ticks )
 {
     const int jm[ 12 ] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+
+    if ( ! adfIsValidDateTime( dt ) ) {
+        *day = *min = *ticks = 0;
+        return ADF_RC_ERROR;
+    }
 
     *min   = dt.hour * 60 + dt.min;            /* mins since midnight */
     *ticks = dt.sec * 50;                      /* ticks since start of minute */
@@ -188,6 +213,8 @@ void adfTime2AmigaTime( struct DateTime  dt,
     /* previous years, from 1978 */
     for ( int y = 1978; y < dt.year + 1900; y++ )
         *day += adfIsLeap( y ) ? 366 : 365;
+
+    return ADF_RC_OK;
 }
 
 

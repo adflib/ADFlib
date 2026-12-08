@@ -181,7 +181,7 @@ void adfTime2AmigaTime( struct DateTime  dt,
     /* previous months days downto january */
     if ( dt.mon > 1 ) {                        /* if previous month exists */
         dt.mon--;
-        if ( dt.mon > 2 && adfIsLeap( dt.year ) )  /* months after a leap february */
+        if ( dt.mon >= 2 && adfIsLeap( dt.year + 1900 ) )  /* months after a leap february */
             jm[ 2 - 1 ] = 29;
         while ( dt.mon > 0 ) {
             *day = *day + jm[ dt.mon - 1 ];

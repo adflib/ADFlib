@@ -193,7 +193,7 @@ void adfTime2AmigaTime( struct DateTime  dt,
     if ( dt.year > 78 ) {
         dt.year--;
         while ( dt.year >= 78 ) {
-            if ( adfIsLeap( dt.year ) )
+            if ( adfIsLeap( dt.year + 1900 ) )
                 *day = *day + 366;
             else
                 *day = *day + 365;

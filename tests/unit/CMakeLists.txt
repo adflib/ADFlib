@@ -61,6 +61,14 @@ add_executable( test_adfDays2Date
                 test_adfDays2Date.c
                 ${PROJECT_SOURCE_DIR}/src/adf_util.c )
 
+add_executable( test_adfIsLeap
+                test_adfIsLeap.c
+                ${PROJECT_SOURCE_DIR}/src/adf_util.c )
+
+add_executable( test_adfTime2AmigaTime
+                test_adfTime2AmigaTime.c
+                ${PROJECT_SOURCE_DIR}/src/adf_util.c )
+
 add_executable( test_adf_vector
                 test_adf_vector.c
                 ${PROJECT_SOURCE_DIR}/src/adf_vector.c
@@ -133,6 +141,8 @@ target_link_libraries( test_test_util             PUBLIC adf ${CHECK_LIBRARIES} 
 target_link_libraries( test_adf_util              PUBLIC adf ${CHECK_LIBRARIES} )
 target_link_libraries( test_adfPos2DataBlock      PUBLIC adf ${CHECK_LIBRARIES} )
 target_link_libraries( test_adfDays2Date          PUBLIC     ${CHECK_LIBRARIES} )
+target_link_libraries( test_adfIsLeap             PUBLIC     ${CHECK_LIBRARIES} )
+target_link_libraries( test_adfTime2AmigaTime     PUBLIC     ${CHECK_LIBRARIES} )
 target_link_libraries( test_adf_vector            PUBLIC     ${CHECK_LIBRARIES} )
 
 target_link_libraries( test_adfSwapEndian         PUBLIC adf ${CHECK_LIBRARIES} )
@@ -159,6 +169,8 @@ add_test( test_adfenv test_adfenv )
 add_test( test_test_util        test_test_util )
 add_test( test_adfPos2DataBlock test_adfPos2DataBlock )
 add_test( test_adfDays2Date     test_adfDays2Date )
+add_test( test_adfIsLeap        test_adfIsLeap )
+add_test( test_adfTime2AmigaTime test_adfTime2AmigaTime )
 add_test( test_adf_vector       test_adf_vector )
 
 # library functions

@@ -25,6 +25,8 @@ check_PROGRAMS = \
     test_adf_util \
     test_adfDays2Date \
     test_adfPos2DataBlock \
+    test_adfIsLeap \
+    test_adfTime2AmigaTime \
     test_adf_vector \
     test_adfSwapEndian \
     test_dev_open \
@@ -78,6 +80,18 @@ test_adfPos2DataBlock_SOURCES = test_adfPos2DataBlock.c \
 test_adfPos2DataBlock_CFLAGS = $(CHECK_CFLAGS)
 test_adfPos2DataBlock_LDADD = $(ADFLIBS) $(CHECK_LIBS)
 test_adfPos2DataBlock_DEPENDENCIES = $(top_builddir)/src/libadf.la
+
+test_adfIsLeap_SOURCES = test_adfIsLeap.c \
+    $(top_builddir)/src/adf_util.c
+test_adfIsLeap_CFLAGS = $(CHECK_CFLAGS)
+test_adfIsLeap_LDADD = $(ADFLIBS) $(CHECK_LIBS)
+test_adfIsLeap_DEPENDENCIES = $(top_builddir)/src/libadf.la
+
+test_adfTime2AmigaTime_SOURCES = test_adfTime2AmigaTime.c \
+    $(top_builddir)/src/adf_util.c
+test_adfTime2AmigaTime_CFLAGS = $(CHECK_CFLAGS)
+test_adfTime2AmigaTime_LDADD = $(ADFLIBS) $(CHECK_LIBS)
+test_adfTime2AmigaTime_DEPENDENCIES = $(top_builddir)/src/libadf.la
 
 test_adf_vector_SOURCES = test_adf_vector.c \
     $(top_srcdir)/src/adf_vector.c \

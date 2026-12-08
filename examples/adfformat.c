@@ -192,10 +192,10 @@ int main( const int            argc,
         free( devInfo );
     }
 
-    adfDevClose( device );
+    rc = adfDevClose( device );
     adfLibCleanUp();
 
-    return 0;
+    return ( rc == ADF_RC_OK ? 0 : 1 );
 }
 
 

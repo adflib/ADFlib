@@ -171,8 +171,8 @@ void adfTime2AmigaTime( struct DateTime  dt,
 {
     int jm[ 12 ] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
-    *min   = dt.hour * 60 + dt.min;            /* mins */
-    *ticks = dt.sec * 50;                      /* ticks */
+    *min   = dt.hour * 60 + dt.min;            /* mins since midnight */
+    *ticks = dt.sec * 50;                      /* ticks since start of minute */
 
     /*--- days ---*/
 

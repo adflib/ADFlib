@@ -151,18 +151,18 @@ int main( const int     argc,
     //if ( list == NULL )
     //    goto clean_up_volume;
 
-    if ( options.entries.sectors == NULL ) {
+    bool salvaging = ( options.entries.sectors != NULL );
+
+    if ( !salvaging ) {
         /* nothing specified to salvage - just show deleted entries */
         showDeletedEntries( vol, deletedEntries );
         goto clean_up_free_del_list;
+    } else {
+        /* try to salvage / undelete specified files */
+        rc = undeleteFiles( vol, &options.entries );
+        if ( rc != ADF_RC_OK )
+            status = 5;
     }
-
-    //adfVolUnMount(vol);
-
-    /* try to salvage / undelete specified files */
-    rc = undeleteFiles( vol, &options.entries );
-    if ( rc != ADF_RC_OK )
-        status = 5;
 
 clean_up_free_del_list:
     options.entries.destroy( &options.entries );
@@ -175,11 +175,16 @@ clean_up_dev_unmount:
     adfDevUnMount( dev );
 
 clean_up_dev_close:
-    adfDevClose( dev );
+    rc = adfDevClose( dev );
+    if ( salvaging &&            // if salvaging...
+         status == 0 &&          // ... and the status so far is OK...
+         rc != ADF_RC_OK )       // ... status of closing the device matters
+    {
+        status = 6;
+    }
 
 clean_up_env:
     adfLibCleanUp();
-
 
     return status;
 }

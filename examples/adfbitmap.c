@@ -132,8 +132,17 @@ int main( const int                  argc,
 
 dev_mount_cleanup:
     adfDevUnMount( dev );
+
 dev_cleanup:
-    adfDevClose( dev );
+    rc = adfDevClose( dev );
+    if ( command == COMMAND_REBUILD &&   // if rebuilding...,
+         status == 0 &&                  // ... and so far the status is OK...
+         rc != ADF_RC_OK )               // ... then status of closing the device matters
+    {
+        fprintf( stderr, "Error closing device '%s'.\n", adfname );
+        status = 1;
+    }
+
 env_cleanup:
     adfLibCleanUp();
 

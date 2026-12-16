@@ -178,6 +178,26 @@ static struct AdfList * adfGetRDirEntLimited( const struct AdfVolume * const  vo
             continue;
 
         ADF_SECTNUM sector = parent.hashTable[ i ];
+
+        bool valid = true;
+        if ( sector == nSect ) {
+            adfEnv.eFct( "%s: invalid sector value of entry %d in the hashtable of '%s'."
+                         "The entry points back to its parent (sector %d). Skipping...",
+                         __func__, i, parent.name, sector );
+            //valid = false;
+        }
+
+        const ADF_SECTNUM rootSect = adfVolCalcRootBlk( vol );
+        if ( sector == rootSect ) {
+            adfEnv.eFct( "%s: invalid sector value of entry %d in the hashtable of '%s'."
+                         "The entry points to the root block (sector %d). Skipping...",
+                         __func__, i, parent.name, sector );
+            valid = false;
+        }
+
+        if ( !valid )
+            continue;
+
         while ( sector != 0 ) {
             entry = (struct AdfEntry *) malloc( sizeof( struct AdfEntry ) );
             if ( ! entry ) {
@@ -201,9 +221,28 @@ static struct AdfList * adfGetRDirEntLimited( const struct AdfVolume * const  vo
                 return NULL;
             }
 
-            if ( recurs && entry->type == ADF_ST_DIR )
-                cell->subdir = adfGetRDirEntLimited( vol, entry->sector, recurs,
-                                                     level + 1 );
+            if ( recurs && entry->type == ADF_ST_DIR ) {
+                bool valid = true;
+
+                if ( entry->sector == nSect ) {
+                    adfEnv.eFct( "%s: invalid sector value of directory '%s', "
+                                 "it points to its parent (sector %d).",
+                                 __func__, entry->name, entry->sector );
+                    valid = false;
+                }
+
+                if ( entry->sector == rootSect ) {
+                    adfEnv.eFct( "%s: invalid sector value of '%s', it points "
+                                 "to the root block (sector %d).",
+                                 __func__, entry->name, entry->sector );
+                    valid = false;
+                }
+                if ( valid ) {
+                    cell->subdir = adfGetRDirEntLimited( vol, entry->sector, recurs,
+                                                         level + 1 );
+                }
+            }
+
             if ( entryBlk.nextSameHash == 0 )
                 break;
 
@@ -1424,6 +1463,28 @@ static unsigned adfDirCheckLimited( const struct AdfVolume * const  vol,
             continue;
 
         ADF_SECTNUM sector = parent.hashTable[ i ];
+
+        bool valid = true;
+        if ( sector == nSect ) {
+            adfEnv.eFct( "%s: invalid sector value of entry %d in the hashtable of %s. "
+                         "The entry points back to the itself (sector %d).",
+                         __func__, i, parent.name, sector );
+            valid = false;
+        }
+
+        const ADF_SECTNUM rootSect = adfVolCalcRootBlk( vol );
+        if ( sector == rootSect ) {
+            adfEnv.eFct( "%s: invalid sector value of entry %d in the hashtable of %s. "
+                         "The entry points to the root block (sector %d).",
+                         __func__, i, parent.name, sector );
+            valid = false;
+        }
+
+        if ( !valid ) {
+            nErrors++;
+            continue;
+        }
+
         while ( sector != 0 ) {
             struct AdfEntry * const entry = malloc( sizeof(struct AdfEntry) );
             if ( entry == NULL )
@@ -1432,9 +1493,31 @@ static unsigned adfDirCheckLimited( const struct AdfVolume * const  vol,
             if ( adfEntryRead( vol, sector, entry, &entryBlk ) != ADF_RC_OK )
                 nErrors++;
 
-            if ( recurs && entry->type == ADF_ST_DIR )
+            if ( recurs && entry->type == ADF_ST_DIR ) {
+                bool valid = true;
+
+                if ( entry->sector == nSect ) {
+                    adfEnv.eFct( "%s: invalid sector value of directory '%s', "
+                                 "it points to its parent (sector %d).",
+                                 __func__, entry->name, entry->sector );
+                    valid = false;
+                }
+
+                if ( entry->sector == rootSect ) {
+                    adfEnv.eFct( "%s: invalid sector value of '%s', it points "
+                                 "to the root block (sector %d).",
+                                 __func__, entry->name, entry->sector );
+                    valid = false;
+                }
+
+                if ( !valid ) {
+                    nErrors++;
+                    continue;
+                }
+
                 nErrors += adfDirCheckLimited( vol, entry->sector, true,
                                                level + 1 );
+            }
 
             if ( entryBlk.nextSameHash == 0 ) {
                 adfFreeEntry( entry );
